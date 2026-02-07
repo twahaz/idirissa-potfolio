@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+/* HEADER */
+
+.back-setion{
+    width:100%;
+    min-height:50vh;
+    background: linear-gradient(45deg,#1b5855,#00B4AB);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.back{
+    text-align:center;
+}
+
+.back h2{
+    font-size:3rem;
+    color:white;
+    margin-bottom:20px;
+}
+
+
+/* NAV */
+
+.nav-list ul{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.nav-list ul li{
+    list-style:none;
+    color:white;
+    font-weight:600;
+}
+
+.nav-list ul li a{
+    text-decoration:none;
+    color:white;
+    padding:8px 12px;
+    display: inline-block;   /* muhimu kwa scale */
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+
+.nav-list ul li a:hover{
+    color:#ffe600;
+    transform: scale(1.1);
+}
+
+
+/* CONTENT SECTION */
+
+.content-section{
+    padding:30px;
+    background:#f4f6f9;
+}
+
+
+/* HIDE CONTENT */
+
+.content{
+    display:none;
+}
+
+.content.active{
+    display:block;
+}
+
+
+/* =======================
+   DATA SCIENCE LAYOUT
+======================= */
+
+.data-container{
+    display:flex;
+    height:500px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+
+/* LEFT */
+
+.data-sidebar{
+    width:30%;
+    background:#0f3f3d;
+    color:white;
+    display:flex;
+    flex-direction:column;
+}
+
+
+/* SEARCH */
+
+.search-box{
+    padding:15px;
+}
+
+.search-box input{
+    width:100%;
+    padding:8px;
+    border:none;
+    border-radius:6px;
+    outline:none;
+}
+
+
+/* LIST */
+
+.project-list{
+    flex:1;
+    overflow-y:auto;
+}
+
+.project-list ul{
+    list-style:none;
+}
+
+.project-list li{
+    padding:15px;
+    cursor:pointer;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+    transition:0.3s;
+}
+
+.project-list li:hover{
+    background:#00B4AB;
+}
+
+
+/* ACTIVE */
+
+.project-list li.active{
+    background:#00B4AB;
+    font-weight:bold;
+}
+
+
+/* RIGHT */
+
+.data-details{
+    width:70%;
+    padding:25px;
+    overflow-y:auto;
+}
+
+
+.project{
+    display:none;
+    animation:fade 0.3s ease;
+}
+
+.project.active-project{
+    display:block;
+}
+
+
+.project h2{
+    color:#0f3f3d;
+    margin-bottom:15px;
+}
+
+.project p{
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+
+/* ANIMATION */
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+
+/* SIMPLE SECTIONS */
+
+.simple-section{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+    .back h2{
+        font-size:2.2rem;
+    }
+
+    .data-container{
+        flex-direction:column;
+        height:auto;
+    }
+
+    .data-sidebar,
+    .data-details{
+        width:100%;
+    }
+
+    .project-list{
+        max-height:250px;
+    }
+
+}
+
+.project-img{
+    width:100%;
+    max-height:250px;
+    object-fit:cover;
+    border-radius:12px;
+    margin:15px 0;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+/* Hover effect image */
+.project-img:hover{
+    transform: scale(1.05);
+}
+
+
+/* For project lists in Web Developer section */
+.data-details .project ul {
+    list-style: disc;          /* disc for Objectives */
+    margin-left: 20px;         /* indent */
+    margin-bottom: 15px;       /* spacing below the list */
+    line-height: 1.6;          /* readable line height */
+    color: #444;               /* nice dark gray */
+}
+
+.data-details .project ul li {
+    margin-bottom: 6px;        /* spacing between items */
+}
+
+.data-details .project h4 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #1b5855;           /* same as Data Science headings */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<section class="back-setion">
+
+<div class="back">
+
+<h2>Project</h2>
+
+<nav class="nav-list">
+<ul>
+    <li><a href="#" onclick="showContent('data')">Data Scientist</a> |</li>
+    <li><a href="#" onclick="showContent('web')">Web Developer</a> |</li>
+    <li><a href="#" onclick="showContent('ml')">Machine Learning</a> |</li>
+    <li><a href="#" onclick="showContent('mobile')">Mobile Developer</a> |</li>
+    <li><a href="#" onclick="showContent('ai')">AI Integration</a></li>
+</ul>
+</nav>
+
+</div>
+
+</section>
+
+
+<!-- CONTENT -->
+
+<section class="content-section">
+
+
+
+<!-- Data Science Section -->
+<section id="datascience">
+  <!-- your Data Science content -->
+    
+<!-- DATA SCIENCE -->
+
+<div id="data" class="content active">
+
+<div class="data-container">
+
+
+<!-- LEFT -->
+
+<div class="data-sidebar">
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search project...">
+</div>
+
+<div class="project-list">
+
+<ul id="projectList">
+
+<li class="active" onclick="showProject('p1',this)">Customer Analysis</li>
+<li onclick="showProject('p2',this)">Sales Prediction</li>
+<li onclick="showProject('p3',this)">Fraud Detection</li>
+<li onclick="showProject('p4',this)">Student Performance</li>
+<li onclick="showProject('p5',this)">Market Segmentation</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT -->
+
+<div class="data-details">
+
+
+<div id="p1" class="project active-project" style="padding:20px; background:#fdfdfd; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+
+    <h2 style="color:#0f3f3d; margin-bottom:15px;">Customer Analysis System</h2>
+
+    <!-- Project Image -->
+    <img src="image/zan-data.png" class="project-img" alt="Customer Analysis">
+
+    <!-- Description -->
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:20px;">
+        This project focuses on analyzing customer behavior, preferences,
+        and purchasing patterns using advanced data science techniques.
+        The main goal is to help businesses make better marketing
+        and operational decisions.
+    </p>
+
+    <!-- Objectives -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Objectives</h4>
+    <ul style="list-style: disc; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Understand customer buying habits</li>
+        <li>Identify loyal customers</li>
+        <li>Improve product marketing strategies</li>
+        <li>Increase company revenue</li>
+    </ul>
+
+    <!-- Technologies -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Technologies Used</h4>
+    <ul style="list-style: circle; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Python</li>
+        <li>Pandas</li>
+        <li>Matplotlib</li>
+        <li>Scikit-learn</li>
+        <li>MySQL</li>
+    </ul>
+
+    <!-- Output -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Output</h4>
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:10px;">
+        The system generates visual reports, customer segments,
+        and predictive insights that help managers understand
+        market trends and improve decision-making.
+    </p>
+
+</div>
+
+
+<div id="p2" class="project">
+
+    <h2 style="color:#0f3f3d; margin-bottom:15px;">Sales Prediction System</h2>
+
+    <!-- Project Image -->
+    <img src="image/toti.png" class="project-img" alt="Sales Prediction">
+
+    <!-- Description -->
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:20px;">
+        This project predicts future sales for businesses using historical sales data 
+        and machine learning models. It helps management make data-driven decisions 
+        to optimize inventory and marketing strategies.
+    </p>
+
+    <!-- Objectives -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Objectives</h4>
+    <ul style="list-style: disc; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Forecast sales for upcoming periods</li>
+        <li>Identify trends and seasonal patterns</li>
+        <li>Optimize stock management</li>
+        <li>Improve marketing decisions</li>
+    </ul>
+
+    <!-- Technologies -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Technologies Used</h4>
+    <ul style="list-style: circle; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Python</li>
+        <li>Pandas & NumPy</li>
+        <li>Matplotlib & Seaborn</li>
+        <li>Scikit-learn</li>
+        <li>Time Series Models</li>
+    </ul>
+
+    <!-- Output -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Output</h4>
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:10px;">
+        The system produces sales forecasts with visual charts, highlighting trends, 
+        seasonality, and predicted revenue, helping managers plan ahead efficiently.
+    </p>
+
+</div>
+
+
+
+<div id="p3" class="project">
+
+    <h2 style="color:#0f3f3d; margin-bottom:15px;">Fraud Detection System</h2>
+
+    <!-- Project Image -->
+    <img src="image/wtr.png" class="project-img" alt="Fraud Detection">
+
+    <!-- Description -->
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:20px;">
+        This project is designed to detect fraudulent transactions using machine 
+        learning classification algorithms. It helps companies prevent financial 
+        losses by flagging suspicious activity in real-time.
+    </p>
+
+    <!-- Objectives -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Objectives</h4>
+    <ul style="list-style: disc; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Identify potentially fraudulent transactions</li>
+        <li>Reduce financial losses</li>
+        <li>Implement real-time alerting</li>
+        <li>Improve overall security of financial data</li>
+    </ul>
+
+    <!-- Technologies -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Technologies Used</h4>
+    <ul style="list-style: circle; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Python</li>
+        <li>Pandas & NumPy</li>
+        <li>Scikit-learn (Random Forest, Logistic Regression)</li>
+        <li>XGBoost</li>
+        <li>Matplotlib & Seaborn</li>
+    </ul>
+
+    <!-- Output -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Output</h4>
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:10px;">
+        The system generates reports highlighting flagged transactions, prediction 
+        scores, and visual dashboards for analysis, helping management to act 
+        quickly and prevent fraud.
+    </p>
+
+</div>
+
+
+
+<div id="p4" class="project">
+
+    <h2 style="color:#0f3f3d; margin-bottom:15px;">Student Performance Analysis</h2>
+
+    <!-- Project Image -->
+    <img src="image/zan-data.png" class="project-img" alt="Student Performance">
+
+    <!-- Description -->
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:20px;">
+        This project analyzes student performance data to identify trends, 
+        strengths, and areas for improvement. It helps educational institutions 
+        implement strategies to improve learning outcomes.
+    </p>
+
+    <!-- Objectives -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Objectives</h4>
+    <ul style="list-style: disc; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Predict student academic success</li>
+        <li>Identify students at risk</li>
+        <li>Enhance teaching strategies</li>
+        <li>Provide data-driven recommendations</li>
+    </ul>
+
+    <!-- Technologies -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Technologies Used</h4>
+    <ul style="list-style: circle; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Python</li>
+        <li>Pandas & NumPy</li>
+        <li>Matplotlib & Seaborn</li>
+        <li>Scikit-learn</li>
+        <li>Jupyter Notebook</li>
+    </ul>
+
+    <!-- Output -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Output</h4>
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:10px;">
+        The system produces reports, graphs, and predictive insights about student 
+        performance, helping teachers and administrators make informed decisions 
+        to enhance student learning outcomes.
+    </p>
+
+</div>
+
+
+
+<div id="p5" class="project">
+
+    <h2 style="color:#0f3f3d; margin-bottom:15px;">Market Segmentation System</h2>
+
+    <!-- Project Image -->
+    <img src="image/zan-data.png" class="project-img" alt="Market Segmentation">
+
+    <!-- Description -->
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:20px;">
+        This project segments customers into distinct groups based on their 
+        behavior, preferences, and demographics. It helps businesses target 
+        marketing campaigns effectively and improve product offerings.
+    </p>
+
+    <!-- Objectives -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Objectives</h4>
+    <ul style="list-style: disc; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Identify customer groups with similar behaviors</li>
+        <li>Improve marketing targeting</li>
+        <li>Increase customer satisfaction</li>
+        <li>Boost sales and revenue</li>
+    </ul>
+
+    <!-- Technologies -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Technologies Used</h4>
+    <ul style="list-style: circle; margin-left:20px; margin-bottom:20px; color:#444; line-height:1.6;">
+        <li>Python</li>
+        <li>Pandas & NumPy</li>
+        <li>Matplotlib & Seaborn</li>
+        <li>Scikit-learn (K-Means)</li>
+        <li>Power BI / SQL</li>
+    </ul>
+
+    <!-- Output -->
+    <h4 style="color:#1b5855; margin-bottom:10px;">Project Output</h4>
+    <p style="font-size:1rem; line-height:1.7; color:#333; margin-bottom:10px;">
+        The system generates visual clusters of customers, showing group 
+        characteristics and trends. It helps marketing teams make informed 
+        decisions for targeted campaigns.
+    </p>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+
+
+<!-- Machine Learning Section -->
+<section id="machinelearning">
+  <!-- your Machine Learning content -->
+
+  
+<!-- WEB -->
+
+<div id="web" class="content">
+
+    <div class="data-container">
+
+        <!-- LEFT: Sidebar + Search -->
+        <div class="data-sidebar">
+
+            <!-- Search Bar -->
+            <input type="text" id="webSearch" placeholder="Search projects..." 
+                style="width:90%; padding:8px; margin:10px auto; display:block; border-radius:6px; border:1px solid #ccc; outline:none;">
+
+            <!-- Project List -->
+            <div class="project-list">
+                <ul id="webProjectList">
+                    <li class="active" onclick="showProject('wp1', this)">Portfolio Website</li>
+                    <li onclick="showProject('wp2', this)">E-commerce Website</li>
+                    <li onclick="showProject('wp3', this)">Blog Platform</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: Project Details -->
+        <div class="data-details">
+
+            <!-- Project 1 -->
+            <div id="wp1" class="project active-project" style="padding:20px; background:#fdfdfd; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+                <h2>Portfolio Website</h2>
+                <img src="image/potfolio.png" class="project-img" alt="Portfolio Website">
+                <p>
+                    A responsive personal portfolio website designed to showcase the developer's skills,
+                    projects, and resume. It provides a professional and interactive interface for 
+                    potential clients or employers to understand the developer's capabilities.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Showcase developer portfolio professionally</li>
+                    <li>Create an interactive and easy-to-navigate website</li>
+                    <li>Ensure responsive design for all devices</li>
+                    <li>Highlight key projects and skills</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul>
+                    <li>HTML & CSS</li>
+                    <li>JavaScript</li>
+                    <li>Bootstrap</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    Fully responsive portfolio website featuring project showcase, interactive sections, 
+                    and contact form for client communication.
+                </p>
+            </div>
+
+            <!-- Project 2 -->
+            <div id="wp2" class="project" style="padding:20px; background:#fdfdfd; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+                <h2>E-commerce Website</h2>
+                <img src="image/potfolio.png" class="project-img" alt="E-commerce Website">
+                <p>
+                    A fully functional e-commerce platform that allows users to browse products,
+                    add items to cart, and complete secure checkout. It is designed to provide
+                    smooth navigation, product filtering, and a seamless online shopping experience.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Enable users to shop products online efficiently</li>
+                    <li>Integrate secure payment and checkout system</li>
+                    <li>Provide admin panel for managing products and orders</li>
+                    <li>Ensure responsive and accessible interface</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul>
+                    <li>HTML, CSS & JavaScript</li>
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>Bootstrap</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    Complete e-commerce website with product catalog, shopping cart,
+                    secure checkout, and admin functionality for product management.
+                </p>
+            </div>
+
+            <!-- Project 3 -->
+            <div id="wp3" class="project" style="padding:20px; background:#fdfdfd; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+                <h2>Blog Platform</h2>
+                <img src="image/potfolio.png" class="project-img" alt="Blog Platform">
+                <p>
+                    A blogging platform where users can create, edit, and publish articles,
+                    as well as interact through comments. It is designed for a smooth reading
+                    experience and easy content management for writers.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Allow users to publish and manage blog posts</li>
+                    <li>Enable commenting and interaction between users</li>
+                    <li>Ensure responsive and clean design</li>
+                    <li>Support media content like images and videos</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul>
+                    <li>HTML, CSS & JavaScript</li>
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>Bootstrap</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    Functional blog platform with post creation, editing, publishing,
+                    commenting system, and responsive layout for all devices.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+
+
+<!-- Machine Learning Section -->
+<section id="machinelearning">
+  <!-- your Machine Learning content -->
+  
+<!-- ML -->
+<div id="ml" class="content">
+
+    <div class="data-container">
+
+        <!-- LEFT: Sidebar + Search -->
+        <div class="data-sidebar">
+
+            <!-- Search Bar -->
+            <input type="text" id="mlSearch" placeholder="Search projects..." 
+                style="width:90%; padding:8px; margin:10px auto; display:block; border-radius:6px; border:1px solid #ccc; outline:none;">
+
+            <!-- Project List -->
+            <div class="project-list">
+                <ul id="mlProjectList">
+                    <li class="active" onclick="showProject('ml1', this)">Handwriting Recognition</li>
+                    <li onclick="showProject('ml2', this)">Image Classification</li>
+                    <li onclick="showProject('ml3', this)">Predictive Maintenance</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: Project Details -->
+        <div class="data-details">
+
+            <!-- Project 1 -->
+            <div id="ml1" class="project active-project">
+                <h2>Handwriting Recognition</h2>
+                <img src="image/toti.png" class="project-img" alt="Handwriting Recognition">
+                <p>
+                    A machine learning project that recognizes handwritten digits using supervised learning 
+                    algorithms. It helps automate data entry tasks and improve accuracy in document processing.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Recognize handwritten digits accurately</li>
+                    <li>Train models on large datasets like MNIST</li>
+                    <li>Reduce human error in data entry</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Python</li>
+                    <li>Scikit-learn</li>
+                    <li>TensorFlow / Keras</li>
+                    <li>Pandas & NumPy</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    The system predicts handwritten digits with high accuracy and provides visualizations of model performance.
+                </p>
+            </div>
+
+            <!-- Project 2 -->
+            <div id="ml2" class="project">
+                <h2>Image Classification</h2>
+                <img src="image/toti.png" class="project-img" alt="Image Classification">
+                <p>
+                    This project classifies images into predefined categories using deep learning models. 
+                    It can be applied in object recognition, medical imaging, and automated tagging systems.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Classify images into multiple categories</li>
+                    <li>Build a scalable deep learning model</li>
+                    <li>Visualize model predictions and accuracy</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Python</li>
+                    <li>TensorFlow / Keras</li>
+                    <li>OpenCV</li>
+                    <li>Matplotlib & Seaborn</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    The system outputs class predictions for images and accuracy metrics with visual plots.
+                </p>
+            </div>
+
+            <!-- Project 3 -->
+            <div id="ml3" class="project">
+                <h2>Predictive Maintenance</h2>
+                <img src="image/toti.png" class="project-img" alt="Predictive Maintenance">
+                <p>
+                    A machine learning project to predict equipment failures before they occur using historical sensor data. 
+                    It helps industries reduce downtime and optimize maintenance schedules.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Predict equipment failure in advance</li>
+                    <li>Reduce operational downtime</li>
+                    <li>Optimize maintenance scheduling</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Python</li>
+                    <li>Pandas & NumPy</li>
+                    <li>Scikit-learn</li>
+                    <li>Time Series Analysis</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    The system generates alerts for potential failures and visualizes predictive maintenance schedules.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- Mobile Developer Section -->
+<section id="mobiledeveloper">
+  <!-- your Mobile Developer content -->
+
+  
+<!-- MOBILE -->
+
+<div id="mobile" class="content">
+
+    <div class="data-container">
+
+        <!-- LEFT: Sidebar + Search -->
+        <div class="data-sidebar">
+
+            <!-- Search Bar -->
+            <input type="text" id="mobileSearch" placeholder="Search projects..." 
+                style="width:90%; padding:8px; margin:10px auto; display:block; border-radius:6px; border:1px solid #ccc; outline:none;">
+
+            <!-- Project List -->
+            <div class="project-list">
+                <ul id="mobileProjectList">
+                    <li class="active" onclick="showProject('mb1', this)">Fitness App</li>
+                    <li onclick="showProject('mb2', this)">E-Learning App</li>
+                    <li onclick="showProject('mb3', this)">Food Delivery App</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: Project Details -->
+        <div class="data-details">
+
+            <!-- Project 1 -->
+            <div id="mb1" class="project active-project">
+                <h2>Fitness App</h2>
+                <img src="image/wtr.png" class="project-img" alt="Fitness App">
+                <p>
+                    A mobile application designed to track workouts, monitor health metrics, and provide personalized fitness plans. 
+                    Users can set goals, track progress, and receive notifications for workout schedules.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Track user workouts and health metrics</li>
+                    <li>Provide personalized fitness plans</li>
+                    <li>Enable goal setting and progress tracking</li>
+                    <li>Send reminders and notifications</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Flutter & Dart</li>
+                    <li>Firebase</li>
+                    <li>REST API</li>
+                    <li>SQLite</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    Functional mobile app with interactive dashboards, workout tracking, and notifications for fitness goals.
+                </p>
+            </div>
+
+            <!-- Project 2 -->
+            <div id="mb2" class="project">
+                <h2>E-Learning App</h2>
+                <img src="image/wtr.png" class="project-img" alt="E-Learning App">
+                <p>
+                    An educational mobile app for students to access courses, watch video lectures, complete quizzes, and track learning progress. 
+                    Designed for both Android and iOS with intuitive navigation.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Provide access to online courses and lectures</li>
+                    <li>Enable quiz and assignment submissions</li>
+                    <li>Track student progress and performance</li>
+                    <li>Support notifications and reminders</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Flutter & Dart</li>
+                    <li>Firebase Authentication & Firestore</li>
+                    <li>REST API</li>
+                    <li>Cloud Storage</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    Fully functional e-learning mobile app with course management, interactive quizzes, progress tracking, and notifications.
+                </p>
+            </div>
+
+            <!-- Project 3 -->
+            <div id="mb3" class="project">
+                <h2>Food Delivery App</h2>
+                <img src="image/wtr.png" class="project-img" alt="Food Delivery App">
+                <p>
+                    A mobile app that allows users to order food from nearby restaurants, track deliveries, and make payments online. 
+                    It includes real-time location tracking and order notifications.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Enable users to browse restaurant menus and place orders</li>
+                    <li>Provide real-time delivery tracking</li>
+                    <li>Support online payment and order history</li>
+                    <li>Send notifications for order updates</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Flutter & Dart</li>
+                    <li>Firebase</li>
+                    <li>Google Maps API</li>
+                    <li>REST API</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    Functional food delivery mobile app with order management, real-time tracking, notifications, and secure payment integration.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- AI Integration Section -->
+<section id="aiintegration">
+  <!-- your AI content -->
+
+  <!-- AI -->
+
+<div id="ai" class="content">
+
+    <div class="data-container">
+
+        <!-- LEFT: Sidebar + Search -->
+        <div class="data-sidebar">
+
+            <!-- Search Bar -->
+            <input type="text" id="aiSearch" placeholder="Search projects..." 
+                style="width:90%; padding:8px; margin:10px auto; display:block; border-radius:6px; border:1px solid #ccc; outline:none;">
+
+            <!-- Project List -->
+            <div class="project-list">
+                <ul id="aiProjectList">
+                    <li class="active" onclick="showProject('ai1', this)">Chatbot Integration</li>
+                    <li onclick="showProject('ai2', this)">AI Customer Support</li>
+                    <li onclick="showProject('ai3', this)">Recommendation Engine</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- RIGHT: Project Details -->
+        <div class="data-details">
+
+            <!-- Project 1 -->
+            <div id="ai1" class="project active-project">
+                <h2>Chatbot Integration</h2>
+                <img src="image/zan-data.png" class="project-img" alt="Chatbot Integration">
+                <p>
+                    An AI-powered chatbot integrated into websites and mobile apps to provide automated 
+                    responses to customer queries, guide users, and assist in transactions. Improves user experience and reduces support workload.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Provide instant responses to user queries</li>
+                    <li>Reduce human support workload</li>
+                    <li>Enhance user engagement and experience</li>
+                    <li>Integrate with existing systems easily</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Python</li>
+                    <li>Dialogflow / Rasa</li>
+                    <li>Node.js / Flask</li>
+                    <li>REST API</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    Fully functional chatbot that interacts with users, answers FAQs, and can escalate queries to human agents if needed.
+                </p>
+            </div>
+
+            <!-- Project 2 -->
+            <div id="ai2" class="project">
+                <h2>AI Customer Support</h2>
+                <img src="image/zan-data.png" class="project-img" alt="AI Customer Support">
+                <p>
+                    An AI system that analyzes customer queries, categorizes issues, and provides recommended solutions automatically. 
+                    It improves response time and satisfaction rates in customer service operations.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Automate customer support responses</li>
+                    <li>Analyze and categorize support tickets</li>
+                    <li>Provide accurate recommendations to users</li>
+                    <li>Integrate with CRM systems</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Python</li>
+                    <li>Natural Language Processing (NLP)</li>
+                    <li>TensorFlow / Keras</li>
+                    <li>REST API</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    System generates recommended solutions for user queries, automatically categorizes issues, and enhances customer support efficiency.
+                </p>
+            </div>
+
+            <!-- Project 3 -->
+            <div id="ai3" class="project">
+                <h2>Recommendation Engine</h2>
+                <img src="image/zan-data.png" class="project-img" alt="Recommendation Engine">
+                <p>
+                    A recommendation system that suggests products, services, or content to users based on their behavior, preferences, and past interactions. 
+                    Used in e-commerce, streaming platforms, and online services.
+                </p>
+                <h4>Project Objectives</h4>
+                <ul>
+                    <li>Provide personalized recommendations to users</li>
+                    <li>Analyze user behavior and preferences</li>
+                    <li>Increase engagement and conversion rates</li>
+                    <li>Integrate seamlessly with existing platforms</li>
+                </ul>
+                <h4>Technologies Used</h4>
+                <ul class="tech">
+                    <li>Python</li>
+                    <li>Pandas & NumPy</li>
+                    <li>Scikit-learn</li>
+                    <li>Collaborative & Content-based Filtering</li>
+                </ul>
+                <h4>Project Output</h4>
+                <p>
+                    Personalized recommendations for users, improving satisfaction, engagement, and business metrics for online platforms.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+
+
+
+
+</section>
+
+
+<!-- SCRIPT -->
+
+<script>
+
+
+/* SWITCH CONTENT */
+
+function showContent(id){
+
+    document.querySelectorAll('.content').forEach(c=>{
+        c.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+}
+
+
+/* SHOW PROJECT */
+
+function showProject(id,element){
+
+    document.querySelectorAll('.project').forEach(p=>{
+        p.classList.remove('active-project');
+    });
+
+    document.getElementById(id).classList.add('active-project');
+
+
+    document.querySelectorAll('.project-list li').forEach(li=>{
+        li.classList.remove('active');
+    });
+
+    element.classList.add('active');
+
+}
+
+
+/* SEARCH */
+
+document.getElementById('search').addEventListener('keyup',function(){
+
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll('#projectList li').forEach(item=>{
+
+        let text = item.textContent.toLowerCase();
+
+        if(text.includes(value)){
+            item.style.display="block";
+        }else{
+            item.style.display="none";
+        }
+
+    });
+
+});
+
+
+// Web Developer Search
+const webSearch = document.getElementById("webSearch");
+const webProjectList = document.getElementById("webProjectList").getElementsByTagName("li");
+
+webSearch.addEventListener("keyup", function() {
+    let filter = webSearch.value.toLowerCase();
+    for(let i=0; i<webProjectList.length; i++){
+        let txt = webProjectList[i].innerText.toLowerCase();
+        if(txt.indexOf(filter) > -1){
+            webProjectList[i].style.display = "";
+        } else {
+            webProjectList[i].style.display = "none";
+        }
+    }
+});
+
+
+// Machine Learning Search
+const mlSearch = document.getElementById("mlSearch");
+const mlProjectList = document.getElementById("mlProjectList").getElementsByTagName("li");
+
+mlSearch.addEventListener("keyup", function() {
+    let filter = mlSearch.value.toLowerCase();
+    for(let i=0; i<mlProjectList.length; i++){
+        let txt = mlProjectList[i].innerText.toLowerCase();
+        if(txt.indexOf(filter) > -1){
+            mlProjectList[i].style.display = "";
+        } else {
+            mlProjectList[i].style.display = "none";
+        }
+    }
+});
+
+
+// Mobile Developer Search
+const mobileSearch = document.getElementById("mobileSearch");
+const mobileProjectList = document.getElementById("mobileProjectList").getElementsByTagName("li");
+
+mobileSearch.addEventListener("keyup", function() {
+    let filter = mobileSearch.value.toLowerCase();
+    for(let i=0; i<mobileProjectList.length; i++){
+        let txt = mobileProjectList[i].innerText.toLowerCase();
+        if(txt.indexOf(filter) > -1){
+            mobileProjectList[i].style.display = "";
+        } else {
+            mobileProjectList[i].style.display = "none";
+        }
+    }
+});
+
+
+// AI Integration Search
+const aiSearch = document.getElementById("aiSearch");
+const aiProjectList = document.getElementById("aiProjectList").getElementsByTagName("li");
+
+aiSearch.addEventListener("keyup", function() {
+    let filter = aiSearch.value.toLowerCase();
+    for(let i=0; i<aiProjectList.length; i++){
+        let txt = aiProjectList[i].innerText.toLowerCase();
+        if(txt.indexOf(filter) > -1){
+            aiProjectList[i].style.display = "";
+        } else {
+            aiProjectList[i].style.display = "none";
+        }
+    }
+});
+
+
+/* AUTO OPEN SECTION FROM URL */
+
+window.addEventListener("load", function(){
+
+    const hash = window.location.hash.replace("#","");
+
+    if(hash){
+
+        // Map hash to content id
+        const map = {
+            datascience: "data",
+            webdeveloper: "web",
+            machinelearning: "ml",
+            mobiledeveloper: "mobile",
+            aiintegration: "ai"
+        };
+
+        if(map[hash]){
+
+            // Show correct tab
+            showContent(map[hash]);
+
+            // Scroll to section
+            const section = document.getElementById(hash);
+
+            if(section){
+                section.scrollIntoView({behavior:"smooth"});
+            }
+        }
+    }
+
+});
+
+
+</script>
+
+
+</body>
+</html>

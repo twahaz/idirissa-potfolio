@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <section class="hero"> 
+        <nav>
+            <h2 class="nav-tittle">Idriss</h2>
+
+            <i class="fas fa-bars" id="menu-btn"></i>
+
+            <div class="nav-link">
+                <ul>
+                    <li><a href="">home</a></li>
+                    <li><a href="#about">About me</a></li>
+                    <li><a href="#skills">skills</a></li>
+                    <li><a href="#Project">Project</a></li>
+                    <li><a href="#resume">resume</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="">Blog</a></li>
+                </ul>
+            </div>
+
+            <i class="fas fa-times" id="close-btn"></i>
+        </nav>
+
+        <div class="hero-text">
+            <h1>Hi, I'm <span class="name">Idrissa Yahya</span></h1>
+            <p>Data Analyst & Machine Learning Enthusiast <br>
+                <span>I turn data into insights and intelligent solutions</span>
+            </p>
+            <button type="submit" class="hero-btn">Let Talk</button>
+        </div>
+    </section>
+
+  <section class="aboutme" id="about">
+    <div class="about-border">
+        <h1 class="about-heading">About Me</h1>
+        <div class="aboutme-content">
+            <!-- Left: image -->
+            <div class="me1">
+                <div class="about-img">
+                    <img src="image/comp.png" alt="my-profile">
+                    <div class="img-div">
+                       <a href="about.html">
+                         <button class="about-btn">View</button>
+                       </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: tabs & content -->
+            <div class="me2">
+                <hr style="margin-bottom: 20px;">
+                <nav class="about-nav">
+                    <ul>
+                        <li><a href="#" data-target="journey" class="active">My Journey</a></li>
+                        <li><a href="#" data-target="mission">My Mission</a></li>
+                        <li><a href="#" data-target="vision">My Vision</a></li>
+                    </ul>
+                </nav>
+
+                <div class="about-para">
+                    <!-- Tabs content -->
+                    <div id="journey" class="tab active">
+                       <p>
+                        My name is <strong>Idrisa Faki Yahya</strong>, a passionate Data Scientist from Zanzibar, Tanzania.
+                        I was born on 18 November 2003 on the beautiful Isles of Zanzibar.
+                       </p>
+
+                        <p>
+                            My education journey began at Mkokotoni Primary School in the northern region of Zanzibar. 
+                        With a growing interest in technology, I joined <strong>Zanzibar Commercial Secondary School</strong>, 
+                        where I pursued the Computer Science stream, continuing through Advanced Level studies at the same institution.
+
+                        </p>
+
+
+                       <p>
+                         After achieving excellent academic performance, 
+                        I was selected to join the <strong>Eastern African Statistical Training Center (EASTC)</strong> to study 
+                        Data Science—an opportunity that strengthened my passion for analytics, statistics, research, and the power of data.
+                       </p>
+
+                        <p>
+                            Over the years, my curiosity about how data can influence decisions in society, business,
+                        and development grew into a commitment. I began developing skills in data analysis, machine learning, 
+                        visualization, and statistical computing. Every step has shaped my professional journey, 
+                        and I continue to embrace learning, innovation, and collaboration to transform raw data into meaningful insights.
+                        </p>
+                    </div>
+
+                    <div id="mission" class="tab">
+                        <p>Mission content: My goal is to leverage data science to create meaningful insights and support decision-making.</p>
+                        <p>Focus on learning, innovation, and collaboration in all projects.</p>
+                    </div>
+
+                    <div id="vision" class="tab">
+                        <p>Vision content: To become a leading data scientist contributing to societal and business development using data-driven strategies.</p>
+                        <p>Empower organizations and communities to make smart, informed decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- 
+skill section -->
+
+<!-- SERVICES / TECHNICAL SKILLS SECTION -->
+    <section class="services" id="skills">
+
+        <h2 class="section-title">Technical Skills</h2>
+
+        <div class="service">
+            <i class="fas fa-code"></i>
+            <h3>Programming</h3>
+            <p>Python, R, SQL</p>
+        </div>
+
+        <div class="service">
+            <i class="fas fa-cubes"></i>
+            <h3>Libraries</h3>
+            <p>Pandas, NumPy, Matplotlib, Seaborn, Scikit-Learn</p>
+        </div>
+
+        <div class="service">
+            <i class="fas fa-robot"></i>
+            <h3>Machine Learning</h3>
+            <p>Regression, Classification, Clustering</p>
+        </div>
+
+        <div class="service">
+            <i class="fas fa-chart-line"></i>
+            <h3>Data Analytics</h3>
+            <p>Excel, Power BI, Tableau</p>
+        </div>
+
+        <div class="service">
+            <i class="fas fa-database"></i>
+            <h3>Databases</h3>
+            <p>MySQL, PostgreSQL</p>
+        </div>
+
+        <div class="service">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Mobile Development</h3>
+            <p>Flutter, Dart, Android Apps</p>
+        </div>
+
+    </section>
+
+    <!-- SOFT SKILLS WITH PERCENT BARS -->
+    <section class="about" id="about">
+
+        <div class="about-img">
+            <img src="image/datap.webp">
+        </div>
+
+        <div class="about-text">
+
+            <h3>Soft Skills</h3>
+
+            <div class="skill">
+                <span>Problem Solving</span>
+                <div class="bar">
+                    <div class="fill" data-width="90%">90%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <span>Communication</span>
+                <div class="bar">
+                    <div class="fill" data-width="80%">80%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <span>Research</span>
+                <div class="bar">
+                    <div class="fill" data-width="85%">85%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <span>Critical Thinking</span>
+                <div class="bar">
+                    <div class="fill" data-width="95%">95%</div>
+                </div>
+            </div>
+
+             <div class="skill">
+                <span>Project Managment</span>
+                <div class="bar">
+                    <div class="fill" data-width="95%">97%</div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+  
+
+    <!-- prject section -->
+
+    <section class="project-section" id="Project">
+        <h1>Project</h1>
+        <div class="project-card">
+            <div class="project">
+                <div class="project-title">
+                   <h2>Data Scientist Project</h2>
+                        <p>
+                        This project demonstrates the application of data science 
+                        and data mining techniques to analyze, process, and extract
+                        meaningful insights from real-world datasets.
+                        </p>
+
+                   <a href="project.html#datascience">
+                     <button>
+                        view more
+                    </button>
+                   </a>
+                </div>
+                <div class="img-project">
+                    <img src="image/data.png" alt="project1">
+                </div>
+                
+            </div>
+            <div class="project">
+                <div class="project-title">
+                
+                   <h2>Web Developer Project</h2>
+                        <p>
+                        This project demonstrates web development skills through the design and implementation of responsive,
+                        user-friendly, and secure websites. It focuses on creating efficient front-end and back-end solutions
+                        that enhance user experience, performance, and accessibility.
+                        </p>
+
+                    <a href="project.html#webdeveloper">
+                        <button>
+                        view more
+                    </button>
+                    </a>
+                </div>
+                <div class="img-project">
+                     <img src="image/developer.png" alt="project2">
+                </div>
+                
+            </div>
+            <div class="project">
+
+                 <div class="project-title">
+                
+                    <h2>Mobile Developer</h2>
+                <p>
+                This project focuses on developing high-performance mobile applications that help
+                users manage and analyze their personal finances. It emphasizes usability, security, 
+                and efficiency to support better financial decision-making on mobile devices.
+                </p>
+
+                     <a href="project.html#mobiledeveloper">
+                        <button>
+                        view more
+                    </button>
+                    </a>
+                </div>
+                 <div class="img-project">
+                     <img src="image/mobile.png" alt="project3">
+                </div>
+
+            </div>
+            <!-- extra card -->
+
+            <div class="project extra">
+                <div class="project-title">
+                   <h2>Machine Learning</h2>
+                        <p>
+                        This project applies machine learning techniques to develop a secure and intelligent 
+                        water billing system in Tanzania. It improves accuracy, detects anomalies, and enhances 
+                        efficiency in billing and payment processes.
+                        </p>
+
+                      <a href="project.html#machinelearning">
+                        <button>
+                        view more
+                    </button>
+                    </a>
+                </div>
+                <div class="img-project">
+                    <img src="image/ml.png" alt="project1">
+                </div>
+                
+            </div>
+            <div class="project extra">
+                <div class="project-title">
+                        <h2>AI Integration</h2>
+                    <p>
+                    This project focuses on integrating artificial intelligence technologies
+                    into digital systems to automate processes, enhance decision-making, and 
+                    improve overall system performance and user experience.
+                    </p>
+
+                         <a href="project.html#aiintegration">
+                        <button>
+                        view more
+                    </button>
+                    </a>
+                </div>
+                <div class="img-project">
+                    <img src="image/AI.png" alt="project1">
+                </div>
+                
+            </div>
+        </div>
+        <div class="arrows">
+            <span class="arrow" id="prev">
+                <i class="fas fa-chevron-left"></i>
+            </span>
+            <span class="arrow" id="next">
+                <i class="fas fa-chevron-right"></i>
+            </span>
+        </div>
+    </section>
+
+  <!-- Contact + Resume Wrapper -->
+<section class="contact-resume" id="contact">
+    <!-- Contact Section -->
+    <div class="contact">
+        <div class="contact-tie">
+            <h1>Contact Us</h1>
+            <div class="social-icons">
+                <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://wa.me/255677393400" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h3>Let's talk now</h3>
+            <form>
+                <div class="in">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="in">
+                    <input type="text" placeholder="City">
+                    <select>
+                        <option value="">Business to talk</option>
+                        <option value="data">Data Analysis</option>
+                        <option value="ml">Machine Learning</option>
+                        <option value="web">Web Development</option>
+                        <option value="mobile">Mobile Development</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Resume Section -->
+    <div class="resume" id="resume">
+        <div class="resume-content">
+            <h2>Download My Resume</h2>
+            <p>
+                Get a copy of my resume to learn more about my skills,
+                experience, and projects.
+            </p>
+            <a href="resume/Twahaz_CV.pdf" download class="resume-btn">
+                <i class="fas fa-download"></i>
+                Download Resume
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="authenticate">
+    <div class="auth-container">
+        <!-- Left Side Text -->
+        <div class="auth-left">
+            <h2>We Are Authentic</h2>
+            <p>We deliver quality projects with experience and customer satisfaction as our top priority.</p>
+        </div>
+
+        <!-- Right Side Stats -->
+        <div class="auth-right">
+            <div class="stat">
+                <i class="fas fa-calendar-alt fa-2x"></i>
+                <h3 data-target="10">0</h3>
+                <span>Years of Experience</span>
+            </div>
+
+            <div class="stat">
+                <i class="fas fa-check-circle fa-2x"></i>
+                <h3 data-target="45">0</h3>
+                <span>Projects Completed</span>
+            </div>
+
+            <div class="stat">
+                <i class="fas fa-smile-beam fa-2x"></i>
+                <h3 data-target="35">0</h3>
+                <span>Satisfied Customers</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="footer">
+  <!-- Top Wave SVG -->
+  <svg class="footer-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 150" preserveAspectRatio="none">
+    <path d="M0,50 C360,150 1080,-50 1440,50 L1440,0 L0,0 Z" fill="#008080"></path>
+  </svg>
+
+  <div class="footer-container">
+      <!-- About / Logo -->
+      <div class="footer-about">
+          <h2>Idriss</h2>
+          <p>
+              Data Enthusiast | Web & Mobile |  Creative Developer 
+              <br>Designing modern and responsive experiences.
+          </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="project.html">Project</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="#resume">Resume</a></li>
+           <li><a href="#!" id="admin-link">Login</a></li>
+           <li><a href="https://unique-valkyrie-1b7a25.netlify.app/">ZanData Tech</a></li>
+            </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-contact">
+          <h3>Contact</h3>
+          <p>Email: Idrissayahya@gmail.com</p>
+          <p>Phone: +255 655 132 389</p>
+          <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+      </div>
+  </div>
+  <!-- Login Modal / Section -->
+<div id="admin-login" class="login-modal">
+    <div class="login-container">
+        <span id="close-login">&times;</span> <!-- Close button -->
+        <h2>Admin Login</h2>
+        <form action="admin-dashboard.html" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</div>
+
+
+  <div class="footer-bottom">
+      <p>&copy; 2026 Twahaz. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+    <script src="script.js">
+      
+
+    </script>
+
+</body>
+</html>
